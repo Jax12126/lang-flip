@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="lang-flip demo" data-ar="تجربة lang-flip">lang-flip demo</title>
+  <style>
+    :root { --brand: #0f766e; --bg: #f6f7f5; --text: #1f2933; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #fff;
+      border-bottom: 1px solid #e3e6e8;
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--brand); }
+    .lang-btn {
+      border: 2px solid var(--brand);
+      background: #fff;
+      color: var(--brand);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--brand); color: #fff; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 24px; }
+    h1 { margin-top: 0; }
+    /* "inline-start" means left in English and right in Arabic, automatically */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-inline-start: 5px solid var(--brand);
+    }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd2d9;
+      border-radius: 8px;
+      font: inherit;
+      margin-bottom: 12px;
+    }
+    .send {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+    }
+    .choices button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    footer { text-align: center; padding: 24px; color: #616e7c; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="logo" data-en="Cedar Bakery" data-ar="مخبز الأرز">Cedar Bakery</span>
+    <!-- The button shows the OTHER language, so visitors can always find it -->
+    <button class="lang-btn" data-lang-toggle data-en="العربية" data-ar="English">العربية</button>
+  </header>
+
+  <main>
+    <h1 data-en="Fresh bread every morning" data-ar="خبز طازج كل صباح">Fresh bread every morning</h1>
+    <p data-en="Click the button at the top to switch language. The whole page flips to right-to-left for Arabic."
+       data-ar="اضغط على الزر في الأعلى لتغيير اللغة. تنقلب الصفحة كلها من اليمين إلى اليسار للعربية.">
+      Click the button at the top to switch language. The whole page flips to right-to-left for Arabic.
+    </p>
+
+    <div class="card">
+      <h2 data-en="Order online" data-ar="اطلب أونلاين">Order online</h2>
+      <label for="name" data-en="Your name" data-ar="اسمك">Your name</label>
+      <input id="name" placeholder="e.g. Marcel"
+             data-en-placeholder="e.g. Marcel" data-ar-placeholder="مثلاً: مارسيل">
+      <label for="phone" data-en="Phone number" data-ar="رقم الهاتف">Phone number</label>
+      <input id="phone" type="tel" placeholder="+961 ..."
+             data-en-placeholder="+961 ..." data-ar-placeholder="+961 ...">
+      <button class="send" type="button" data-en="Send order" data-ar="أرسل الطلب">Send order</button>
+    </div>
+
+    <div class="card choices">
+      <h2 data-en="Or pick a language directly" data-ar="أو اختر اللغة مباشرة">Or pick a language directly</h2>
+      <button class="lang-btn" data-lang-set="en">English</button>
+      <button class="lang-btn" data-lang-set="ar">العربية</button>
+    </div>
+  </main>
+
+  <footer>
+    <span data-en="Made with lang-flip" data-ar="صُنع باستخدام lang-flip">Made with lang-flip</span>
+  </footer>
+
+  <script src="lang-flip.js"></script>
+</body>
+</html>
